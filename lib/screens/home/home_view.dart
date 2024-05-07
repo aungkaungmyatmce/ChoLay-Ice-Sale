@@ -87,9 +87,9 @@ class HomeView extends StatelessWidget {
           FloatingActionButton(
             backgroundColor: AppColor.primaryColor,
             onPressed: () {
-              Navigator.of(context).pushNamed(
-                RouteList.salePrintScreen,
-              );
+              // Navigator.of(context).pushNamed(
+              //   RouteList.salePrintScreen,
+              // );
             },
             child: const Icon(Icons.print_outlined, color: Colors.white),
           ),

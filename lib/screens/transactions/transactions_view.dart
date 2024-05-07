@@ -47,7 +47,7 @@ class _TransactionsViewState extends State<TransactionsView>
                   TranslationConstants.transactions.t(context),
                   style: boldTextStyle(size: 16, color: Colors.white),
                 ),
-                Spacer(),
+                const Spacer(),
                 InkWell(
                   onTap: () {
                     showMonthPicker(
@@ -55,7 +55,7 @@ class _TransactionsViewState extends State<TransactionsView>
                       firstDate: DateTime(DateTime.now().year - 1, 5),
                       lastDate: DateTime(DateTime.now().year + 1, 9),
                       initialDate: transactionViewModel.selectedMonth,
-                      locale: Locale('en', 'US'),
+                      locale: const Locale('en', 'US'),
                     ).then((date) {
                       if (date != null) {
                         transactionViewModel.changeMonth(date);
@@ -96,7 +96,7 @@ class _TransactionsViewState extends State<TransactionsView>
                     onPressed: () {
                       transactionViewModel.navigate(context);
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.add_circle_outline,
                       color: Colors.white,
                     ))
@@ -126,7 +126,7 @@ class _TransactionsViewState extends State<TransactionsView>
                   Expanded(
                     child: TabBarView(
                         controller: transactionViewModel.tabController,
-                        children: [
+                        children: const [
                           SaleTransactionsScreen(),
                           ExpenseTransactionsScreen(),
                         ]),

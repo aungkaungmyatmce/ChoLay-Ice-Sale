@@ -95,10 +95,7 @@ class OrderViewModel with ChangeNotifier {
         }
         orderHabit =
             int.parse((orderHabit / numList.length).toStringAsFixed(0));
-        //print(orderHabit);
-        // print(DateTime.now()
-        //     .difference(tranListForShop.first.sellingDate!)
-        //     .inDays);
+
         if ((DateTime.now()
                     .difference(DateTime(
                         tranListForShop.first.tranDate.year,

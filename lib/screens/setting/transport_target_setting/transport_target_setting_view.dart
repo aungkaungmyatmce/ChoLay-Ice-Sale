@@ -84,7 +84,7 @@ class TransportTargetSettingView extends StatelessWidget {
                                     child: Row(
                                       children: [
                                         Text(
-                                            'Level  ${targetSettingViewModel.transportTargetList[index].targetLevel.toString()}   ',
+                                            'Level-${targetSettingViewModel.transportTargetList[index].targetLevel.toString()}  ',
                                             style: secondaryTextStyle()),
                                         Text(
                                             '${DateFormat('hh:mm').format(targetSettingViewModel.transportTargetList[index].startingTime)}AM  '

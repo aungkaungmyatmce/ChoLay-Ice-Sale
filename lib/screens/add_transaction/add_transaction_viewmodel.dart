@@ -123,7 +123,9 @@ class AddTransactionViewModel with ChangeNotifier {
       if (pickedDate == null) {
         return;
       }
-      selectedDate = pickedDate;
+      selectedDate = DateTime(pickedDate.year, pickedDate.month, pickedDate.day,
+          DateTime.now().hour, DateTime.now().minute);
+
       notifyListeners();
     });
   }

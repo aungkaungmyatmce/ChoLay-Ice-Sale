@@ -274,13 +274,14 @@ class TargetView extends StatelessWidget {
                         child: Column(
                           children: [
                             Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Expanded(
-                                  flex: 6,
+                                  flex: 12,
                                   child: Row(
                                     children: [
                                       Text(
-                                          '${TranslationConstants.level.t(context)}  ${targetViewModel.transportTargetList[index].targetLevel.toString()}    ',
+                                          '${TranslationConstants.level.t(context)}-${targetViewModel.transportTargetList[index].targetLevel.toString()}  ',
                                           style: secondaryTextStyle(
                                               color: targetViewModel
                                                           .transportTargetReach()[
@@ -299,9 +300,11 @@ class TargetView extends StatelessWidget {
                                     ],
                                   ),
                                 ),
+                                Spacer(),
                                 Expanded(
-                                  flex: 5,
+                                  flex: 9,
                                   child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
                                       if (targetViewModel
                                               .transportTargetList[index]

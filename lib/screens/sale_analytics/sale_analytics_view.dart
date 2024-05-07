@@ -21,7 +21,6 @@ class SaleAnalyticView extends StatelessWidget {
     List<Map<String, dynamic>> orderRouteList =
         saleAnalyticsViewModel.routeList(isAllList: false);
 
-    print(saleAnalyticsViewModel.appError);
     return BodyWidget(
       appError: saleAnalyticsViewModel.appError,
       child: DefaultTabController(

@@ -18,7 +18,11 @@ import '../../di/get_it.dart';
 class SalePrintViewModel with ChangeNotifier {
   final Order? order;
   SalePrintViewModel({this.order}) {
-    getData();
+    init();
+  }
+
+  Future<void> init() async {
+    await getData();
 
     if (order != null) {
       customerNameController.text = order!.customerName;
@@ -61,6 +65,7 @@ class SalePrintViewModel with ChangeNotifier {
 
   Future<void> getCurrentPosition() async {
     curPosition = await LocationService.getCurrentLocation();
+
     autoSelectCustomer();
   }
 
@@ -77,11 +82,13 @@ class SalePrintViewModel with ChangeNotifier {
   void autoSelectCustomer() {
     if (curPosition != null) {
       List<Customer> nearCustomerList = [];
+
       customerList.forEach((customer) {
         if (customer.isNear(curPosition!)) {
           nearCustomerList.add(customer);
         }
       });
+
       if (nearCustomerList.isNotEmpty) {
         Customer cus =
             LocationService.findNearestCustomer(curPosition!, nearCustomerList);

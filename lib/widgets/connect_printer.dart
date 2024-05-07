@@ -46,15 +46,15 @@ class _ConnectPrinterState extends State<ConnectPrinter> {
                             minimumSize: const Size(0, 30),
                           ),
                           onPressed: () async {
-                            await controller.scan();
-                            if (controller.scannedDevices.isEmpty) {
-                              UIHelper.showSuccessFlushBar(
-                                  context,
-                                  TranslationConstants.turnOnBluetooth
-                                      .t(context),
-                                  icon: Icons.bluetooth,
-                                  color: Colors.black54);
-                            }
+                            // await controller.scan();
+                            // if (controller.scannedDevices.isEmpty) {
+                            //   UIHelper.showSuccessFlushBar(
+                            //       context,
+                            //       TranslationConstants.turnOnBluetooth
+                            //           .t(context),
+                            //       icon: Icons.bluetooth,
+                            //       color: Colors.black54);
+                            // }
                           },
                           child: Text(
                             "Scan",
@@ -69,10 +69,11 @@ class _ConnectPrinterState extends State<ConnectPrinter> {
                                 horizontal: 5, vertical: 3),
                             minimumSize: const Size(0, 30),
                           ),
-                          onPressed: controller.connected &&
-                                  controller.currentDevice != null
-                              ? () => controller.disconnect()
-                              : null,
+                          onPressed: () {},
+                          // onPressed: controller.connected &&
+                          //         controller.currentDevice != null
+                          //     ? () => controller.disconnect()
+                          //     : null,
                           child: Text(
                             "Disconnect",
                             style: secondaryTextStyle(
@@ -85,72 +86,72 @@ class _ConnectPrinterState extends State<ConnectPrinter> {
                 ),
               ),
               const Divider(color: Colors.black, height: 1),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 20),
-                    controller.scanning
-                        ? const Center(child: ScanLoadingWiget())
-                        : controller.scannedDevices.isEmpty
-                            ? const Text("No Device Found")
-                            : Column(
-                                children: controller.scannedDevices
-                                    .map(
-                                      (e) => Card(
-                                        color: AppColor.primaryColor,
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(14.0)),
-                                        child: ListTile(
-                                          title: Text(e.name,
-                                              style: const TextStyle(
-                                                  fontWeight: FontWeight.bold)),
-                                          subtitle: Text(e.address),
-                                          dense: true,
-                                          contentPadding:
-                                              const EdgeInsetsDirectional
-                                                  .symmetric(
-                                                  horizontal: 10, vertical: 0),
-                                          trailing: controller.connected &&
-                                                  controller.currentDevice
-                                                          ?.address ==
-                                                      e.address
-                                              ? TextButton(
-                                                  style: TextButton.styleFrom(
-                                                      foregroundColor:
-                                                          Colors.white),
-                                                  child: const Text(
-                                                    "Connected",
-                                                  ),
-                                                  onPressed: () {
-                                                    controller.connect(e);
-                                                  },
-                                                )
-                                              : TextButton(
-                                                  style: TextButton.styleFrom(
-                                                      foregroundColor: AppColor
-                                                          .secondaryColor),
-                                                  child: const Text(
-                                                    "Connect",
-                                                  ),
-                                                  onPressed: () {
-                                                    controller.connect(e);
-                                                  },
-                                                ),
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-
-// Searching
-                    if (controller.scanning)
-                      const Text("Searching Printers",
-                          style: TextStyle(color: Colors.lightBlue)),
-                  ],
-                ),
-              )
+//               Padding(
+//                 padding: const EdgeInsets.symmetric(horizontal: 10),
+//                 child: Column(
+//                   children: [
+//                     const SizedBox(height: 20),
+//                     controller.scanning
+//                         ? const Center(child: ScanLoadingWiget())
+//                         : controller.scannedDevices.isEmpty
+//                             ? const Text("No Device Found")
+//                             : Column(
+//                                 children: controller.scannedDevices
+//                                     .map(
+//                                       (e) => Card(
+//                                         color: AppColor.primaryColor,
+//                                         shape: RoundedRectangleBorder(
+//                                             borderRadius:
+//                                                 BorderRadius.circular(14.0)),
+//                                         child: ListTile(
+//                                           title: Text(e.name,
+//                                               style: const TextStyle(
+//                                                   fontWeight: FontWeight.bold)),
+//                                           subtitle: Text(e.address),
+//                                           dense: true,
+//                                           contentPadding:
+//                                               const EdgeInsetsDirectional
+//                                                   .symmetric(
+//                                                   horizontal: 10, vertical: 0),
+//                                           trailing: controller.connected &&
+//                                                   controller.currentDevice
+//                                                           ?.address ==
+//                                                       e.address
+//                                               ? TextButton(
+//                                                   style: TextButton.styleFrom(
+//                                                       foregroundColor:
+//                                                           Colors.white),
+//                                                   child: const Text(
+//                                                     "Connected",
+//                                                   ),
+//                                                   onPressed: () {
+//                                                     controller.connect(e);
+//                                                   },
+//                                                 )
+//                                               : TextButton(
+//                                                   style: TextButton.styleFrom(
+//                                                       foregroundColor: AppColor
+//                                                           .secondaryColor),
+//                                                   child: const Text(
+//                                                     "Connect",
+//                                                   ),
+//                                                   onPressed: () {
+//                                                     controller.connect(e);
+//                                                   },
+//                                                 ),
+//                                         ),
+//                                       ),
+//                                     )
+//                                     .toList(),
+//                               ),
+//
+// // Searching
+//                     if (controller.scanning)
+//                       const Text("Searching Printers",
+//                           style: TextStyle(color: Colors.lightBlue)),
+//                   ],
+//                 ),
+//               )
             ],
           ),
         ),
