@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
       }
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(message!),
-        backgroundColor: Theme.of(ctx).errorColor,
+        backgroundColor: Theme.of(ctx).canvasColor,
       ));
 
       setState(() {
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (err) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(err.toString()),
-        backgroundColor: Theme.of(ctx).errorColor,
+        backgroundColor: Theme.of(ctx).canvasColor,
       ));
       setState(() {
         _isLoading = false;

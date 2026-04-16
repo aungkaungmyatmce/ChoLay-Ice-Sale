@@ -55,7 +55,7 @@ class _TransactionsViewState extends State<TransactionsView>
                       firstDate: DateTime(DateTime.now().year - 1, 5),
                       lastDate: DateTime(DateTime.now().year + 1, 9),
                       initialDate: transactionViewModel.selectedMonth,
-                      locale: const Locale('en', 'US'),
+                      //locale: const Locale('en', 'US'),
                     ).then((date) {
                       if (date != null) {
                         transactionViewModel.changeMonth(date);

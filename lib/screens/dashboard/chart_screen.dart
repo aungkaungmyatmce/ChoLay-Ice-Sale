@@ -132,17 +132,17 @@ class _ChartScreenState extends State<ChartScreen> {
                         SizedBox(height: 10),
                         Text(product.name, style: secondaryTextStyle()),
                         SizedBox(height: 10),
-                        DrawLineGraph(
-                            xData: xData,
-                            yData: allRouteList
-                                .map((route) =>
-                                    route['totalProducts'][product.name] == null
-                                        ? 0
-                                        : route['totalProducts'][product.name]
-                                            as int)
-                                .toList()
-                                .reversed
-                                .toList()),
+                        // DrawLineGraph(
+                        //     xData: xData,
+                        //     yData: allRouteList
+                        //         .map((route) =>
+                        //             route['totalProducts'][product.name] == null
+                        //                 ? 0
+                        //                 : route['totalProducts'][product.name]
+                        //                     as int)
+                        //         .toList()
+                        //         .reversed
+                        //         .toList()),
                         SizedBox(height: 10),
                         Divider()
                       ],
@@ -150,14 +150,14 @@ class _ChartScreenState extends State<ChartScreen> {
                   SizedBox(height: 10),
                   Text('Customers', style: secondaryTextStyle()),
                   SizedBox(height: 10),
-                  DrawLineGraph(
-                    xData: xData,
-                    yData: allRouteList
-                        .map((route) => route['totalCustomers'] as int)
-                        .toList()
-                        .reversed
-                        .toList(),
-                  ),
+                  // DrawLineGraph(
+                  //   xData: xData,
+                  //   yData: allRouteList
+                  //       .map((route) => route['totalCustomers'] as int)
+                  //       .toList()
+                  //       .reversed
+                  //       .toList(),
+                  // ),
                   Divider(),
                   SizedBox(height: 10),
                 ],

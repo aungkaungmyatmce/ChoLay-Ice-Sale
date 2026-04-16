@@ -39,21 +39,21 @@ dependencies:
   firebase_core: ^2.20.0
   firebase_auth: ^4.12.0
   cloud_firestore: ^4.12.1
-  intl: ^0.18.1
+  intl: ^0.19.0
   equatable: ^2.0.5
   dartz: ^0.10.1
   google_fonts: ^6.1.0
-  blue_print_pos: 0.0.14
+  #blue_print_pos: 0.0.14
   bluetooth_print: ^4.3.0
   get: ^4.6.6
   get_it: ^7.2.0
   another_flushbar: ^1.10.28
-  month_picker_dialog: ^2.2.1
+  month_picker_dialog: ^6.7.2
   geolocator: ^10.1.0
   permission_handler: ^11.0.1
-  fl_chart: ^0.41.0
+  #fl_chart: ^1.1.0
   time_picker_sheet: ^0.0.2+1
-  shared_preferences: ^2.2.2
+  shared_preferences: ^2.5.3
   flutter_localization: ^0.1.14
   url_launcher: ^6.2.1
   flutter_contacts: ^1.1.7+1

@@ -34,7 +34,7 @@ class AccountingView extends StatelessWidget {
                 firstDate: DateTime(DateTime.now().year - 1, 5),
                 lastDate: DateTime(DateTime.now().year + 1, 9),
                 initialDate: accountingViewModel.selectedMonth,
-                locale: Locale('en', 'US'),
+                //locale: Locale('en', 'US'),
               ).then((date) {
                 if (date != null) {
                   accountingViewModel.changeMonth(date);

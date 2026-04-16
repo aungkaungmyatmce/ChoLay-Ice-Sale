@@ -43,7 +43,7 @@ class DashBoardView extends StatelessWidget {
                         firstDate: DateTime(DateTime.now().year - 1, 5),
                         lastDate: DateTime(DateTime.now().year + 1, 9),
                         initialDate: dashBoardViewModel.selectedMonth,
-                        locale: Locale('en', 'US'),
+                        //locale: Locale('en', 'US'),
                       ).then((date) {
                         if (date != null) {
                           dashBoardViewModel.changeMonth(date);
